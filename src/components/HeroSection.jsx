@@ -6,7 +6,7 @@ function HeroSection({ onApply }) {
       <div className="hero-copy">
         <div className="cohort-pill"><span className="live-dot" /> COHORT 1 <i /> NOW ENROLLING</div>
         <h1>BUILD THE<br /><span>FUTURE</span></h1>
-        <p className="hero-kicker">SOFTWARE DEVELOPMENT <b>&amp;</b><br className="desktop-break" /> AI AUTOMATION</p>
+        <p className="hero-kicker">FULL STACK DEVELOPMENT <b>&amp;</b><br className="desktop-break" /> AI AUTOMATION</p>
         <p className="hero-description">
           Master in-demand technical skills with live, hands-on training and mentorship.
           Turn curiosity into a career you can build on.
