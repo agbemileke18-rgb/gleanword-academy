@@ -193,6 +193,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .contact-intro { max-width: 300px; margin: 15px 0 25px; color: #8793a7; font-size: 11px; line-height: 1.75; }
 .contact-details { display: grid; gap: 12px; }
 .contact-item { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.share-link-button { padding: 0; border: 0; color: inherit; background: transparent; text-align: left; cursor: pointer; }
+.share-link-button:hover strong { color: #fff; }
 .contact-icon { width: 34px; height: 34px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid rgba(148,163,184,.15); border-radius: 5px; color: #88b8fc; background: rgba(15,23,42,.7); }
 .contact-item > span:nth-child(2) { display: grid; gap: 1px; min-width: 0; }
 .contact-item small { color: #69778d; font-family: var(--mono); font-size: 7px; letter-spacing: .12em; }

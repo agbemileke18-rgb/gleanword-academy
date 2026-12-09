@@ -1,10 +1,21 @@
-import { useState } from 'react'
-import { ArrowRight, Check, Copy, Globe2, Mail, Phone } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowRight, Check, Copy, Mail, Phone, Share2 } from 'lucide-react'
 
 const CONTACT_EMAIL = 'enroll@gleanword.com'
+const ACADEMY_URL = 'https://techacademy.gleanword.com'
 
 function EnrollmentSection({ onEnroll }) {
   const [copyStatus, setCopyStatus] = useState('')
+  const [shareStatus, setShareStatus] = useState('')
+  const shareTimeout = useRef(null)
+
+  useEffect(() => () => window.clearTimeout(shareTimeout.current), [])
+
+  function showShareStatus(status) {
+    window.clearTimeout(shareTimeout.current)
+    setShareStatus(status)
+    shareTimeout.current = window.setTimeout(() => setShareStatus(''), 2500)
+  }
 
   async function copyEmail() {
     try {
@@ -13,6 +24,26 @@ function EnrollmentSection({ onEnroll }) {
     } catch (error) {
       console.error('Unable to copy the enrollment email address.', error)
       setCopyStatus('Copy failed — select the email address to copy it.')
+    }
+  }
+
+  async function shareAcademyLink() {
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: 'Gleanword Tech Academy', url: ACADEMY_URL })
+        showShareStatus('Link Copied!')
+        return
+      } catch (error) {
+        if (error.name === 'AbortError') return
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(ACADEMY_URL)
+      showShareStatus('Link Copied!')
+    } catch (error) {
+      console.error('Unable to share the academy link.', error)
+      showShareStatus('Unable to copy link.')
     }
   }
 
@@ -49,10 +80,12 @@ function EnrollmentSection({ onEnroll }) {
               </button>
             </div>
             {copyStatus && <p className={`copy-status ${copyStatus !== 'Email copied' ? 'copy-error' : ''}`} role="status">{copyStatus}</p>}
-            <a className="contact-item" href="https://gleanwordacademy.vercel.app" target="_blank" rel="noreferrer">
-              <span className="contact-icon"><Globe2 size={17} /></span>
-              <span><small>WEBSITE</small><strong>gleanwordacademy.vercel.app</strong></span>
-            </a>
+            <button className="contact-item share-link-button" type="button" onClick={shareAcademyLink}>
+              <span className="contact-icon">
+                {shareStatus === 'Link Copied!' ? <Check size={17} /> : <Share2 size={17} />}
+              </span>
+              <span><small>SHARE ACADEMY LINK</small><strong>{shareStatus || 'Share Academy Link'}</strong></span>
+            </button>
           </div>
         </div>
       </div>
